@@ -333,6 +333,18 @@ In the differential modes the decision and its reasons are printed to stderr and
 (`qualityGate` in JSON, `runs[0].properties.qualityGate` in SARIF); a WARN is never reported as PASS. The `absolute`
 mode leaves the report shape of 0.6.0 unchanged.
 
+## Use it from AI agents (MCP)
+
+Probato PR ships an MCP server, so AI agents can review your changes with the same offline engine:
+
+| Tool | What it does | Changes anything |
+| --- | --- | --- |
+| `probato_review_changes` | Reviews the working tree, staged changes, a branch or a commit and returns the risk and the most severe findings. | No |
+| `probato_list_checks` | Lists the project checks it detects for the changes, without running them. | No |
+| `probato_verify_changes` | Runs the checks you choose to confirm or discard findings. | Runs project commands |
+
+In the ArmotuSitio IDE, Lola finds the server on her own. In other clients, register the command, for example `claude mcp add probato -- node <extension folder>/dist/mcp.mjs mcp`. Set `ARMOTUSITIO_PROJECT_ROOT` to the repository, or start it from the repository folder.
+
 ## Performance
 
 Measured with `pnpm run perf:real` on this repository's last 30 non-merge commits (60 CLI runs, no failures), on

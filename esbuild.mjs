@@ -51,11 +51,23 @@ const cli = await esbuild.context({
   legalComments: 'linked',
 });
 
+// MCP server for Lola (ArmotuSitio IDE) and other MCP clients: ESM, so its default export is the server definition.
+const mcp = await esbuild.context({
+  ...shared,
+  entryPoints: ['src/mcp.ts'],
+  format: 'esm',
+  platform: 'node',
+  target: 'node20',
+  outfile: 'dist/mcp.mjs',
+  legalComments: 'linked',
+  banner: { js: "import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);" },
+});
+
 if (watch) {
-  await Promise.all([extension.watch(), analyzers.watch(), mutation.watch(), webview.watch(), cli.watch()]);
+  await Promise.all([extension.watch(), analyzers.watch(), mutation.watch(), webview.watch(), cli.watch(), mcp.watch()]);
 } else {
-  const [result, analyzerResult, mutationResult] = await Promise.all([extension.rebuild(), analyzers.rebuild(), mutation.rebuild(), webview.rebuild(), cli.rebuild()]);
+  const [result, analyzerResult, mutationResult] = await Promise.all([extension.rebuild(), analyzers.rebuild(), mutation.rebuild(), webview.rebuild(), cli.rebuild(), mcp.rebuild()]);
   // The metafile lists every bundled input; scripts/third-party-notices.mjs derives license notices from it.
   writeFileSync('dist/metafile.json', JSON.stringify({ ...result.metafile, inputs: { ...result.metafile.inputs, ...analyzerResult.metafile.inputs, ...mutationResult.metafile.inputs }, outputs: { ...result.metafile.outputs, ...analyzerResult.metafile.outputs, ...mutationResult.metafile.outputs } }));
-  await Promise.all([extension.dispose(), analyzers.dispose(), mutation.dispose(), webview.dispose(), cli.dispose()]);
+  await Promise.all([extension.dispose(), analyzers.dispose(), mutation.dispose(), webview.dispose(), cli.dispose(), mcp.dispose()]);
 }
