@@ -23,3 +23,6 @@
 !THIRD_PARTY_NOTICES.md
 !dist/cli.cjs
 !dist/cli.cjs.LEGAL.txt
+!dist/mcp.mjs
+!dist/mcp.mjs.LEGAL.txt
+!dist/mcp-tools.json

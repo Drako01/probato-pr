@@ -2,7 +2,7 @@
   "name": "probato-pr",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "1.1.5",
+  "version": "1.2.0",
   "publisher": "armotusitio",
   "author": {
     "name": "Alejandro Daniel Di Stefano",
@@ -671,8 +671,8 @@
     ]
   },
   "scripts": {
-    "build": "node esbuild.mjs",
-    "build:prod": "node esbuild.mjs --production",
+    "build": "node esbuild.mjs && armotusitio-mcp-manifest dist/mcp.mjs dist/mcp-tools.json",
+    "build:prod": "node esbuild.mjs --production && armotusitio-mcp-manifest dist/mcp.mjs dist/mcp-tools.json",
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc -p . --noEmit && tsc -p src/webview --noEmit",
     "lint": "eslint . && pnpm run lint:i18n",
@@ -688,13 +688,15 @@
     "package": "pnpm run verify && vsce package --no-dependencies --out probato-pr.vsix",
     "vscode:prepublish": "pnpm run build:prod && node scripts/third-party-notices.mjs",
     "cli": "node dist/cli.cjs",
-    "test:cli": "node scripts/test-cli.mjs",
+    "test:cli": "node scripts/test-cli.mjs && armotusitio-mcp-manifest dist/mcp.mjs dist/mcp-tools.json --check",
     "verify:delivery": "pnpm run verify && pnpm run build:prod && pnpm run test:cli",
     "lint:i18n": "node scripts/l10n-keys.mjs l10n/bundle.l10n.es.json",
-    "test:mutation:e2e": "node scripts/test-mutation-e2e.mjs"
+    "test:mutation:e2e": "node scripts/test-mutation-e2e.mjs",
+    "mcp": "node dist/mcp.mjs mcp"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.8.0",
+    "@armotusitio/mcp-kit": "0.1.1",
     "typescript": "6.0.3",
     "yaml": "2.9.1",
     "zod": "4.6.7"
@@ -719,5 +721,16 @@
   "packageManager": "pnpm@12.4.2",
   "bin": {
     "probato-pr": "dist/cli.cjs"
+  },
+  "armotusitio": {
+    "mcp": {
+      "protocol": 1,
+      "command": "node",
+      "args": [
+        "dist/mcp.mjs",
+        "mcp"
+      ],
+      "tools": "dist/mcp-tools.json"
+    }
   }
 }

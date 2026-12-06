@@ -4,6 +4,12 @@ All notable changes to Probato PR are documented here. The project follows [Sema
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-06
+
+### Added
+
+- MCP server (`dist/mcp.mjs`, built with `@armotusitio/mcp-kit`): Lola in the ArmotuSitio IDE, Claude Code, Codex and any MCP client can review changes (`probato_review_changes`), list the project checks (`probato_list_checks`) and run the chosen ones (`probato_verify_changes`). It uses the same engine as the CLI, offline, and never writes to GitHub. Start it with `node dist/mcp.mjs mcp`.
+
 ## [1.1.5] — 2026-11-16
 
 ### Fixed
