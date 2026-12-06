@@ -8,5 +8,8 @@ minimumReleaseAgeExclude:
 
 # GHSA-g3hv-75wg-m249 (minimatch globParts amplification, fixed in 11.0.1). Development-only transitive dependency of
 # eslint, typescript-eslint, @vscode/vsce and mocha; remove once they depend on a patched minimatch themselves.
+# GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f and the batch-file injection fixed in cross-spawn 7.1.1: runtime transitive dependency of
+# @modelcontextprotocol/sdk (through @armotusitio/mcp-kit); remove once the SDK depends on a patched cross-spawn.
 overrides:
   'minimatch@>=7.0.0 <11.0.1': '^11.0.5'
+  'cross-spawn@>=7.0.0 <7.1.1': '^7.1.2'
