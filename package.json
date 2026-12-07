@@ -695,7 +695,7 @@
     "mcp": "node dist/mcp.mjs mcp"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.8.0",
+    "@anthropic-ai/sdk": "1.17.0",
     "@armotusitio/mcp-kit": "^0.2.0",
     "typescript": "6.0.3",
     "yaml": "2.9.1",
