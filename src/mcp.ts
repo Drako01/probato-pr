@@ -1,5 +1,5 @@
 // MCP server of Probato PR: the same local review as the CLI, offered as tools to Lola (ArmotuSitio IDE) and any MCP client.
-import { defineServer, defineTool, serveStdio, ToolError, type ObjectSchema, type ServerDefinition, type ToolContext } from '@armotusitio/mcp-kit';
+import { defineServer, defineTool, serveStdio, ToolError, type ObjectSchema, type ToolContext } from '@armotusitio/mcp-kit';
 import { createRequire } from 'node:module';
 import manifest from '../package.json';
 import type { runCli as RunCli } from './cli';
@@ -66,7 +66,6 @@ const reviewOutput: ObjectSchema = {
 const server = defineServer({
   name: 'probato',
   version: manifest.version,
-  // Widened until @armotusitio/mcp-kit 0.1.2, which types tool outputs for TypeScript 6 (exactOptionalPropertyTypes).
   tools: [
     defineTool<ScopeInput, Record<string, unknown>>({
       name: 'probato_review_changes',
@@ -101,7 +100,7 @@ const server = defineServer({
       timeoutMs: 30 * 60_000,
       run: async (input, context) => summarize(JSON.parse(await cli([...scopeArgs(context, input), '--format', 'json', '--fail-on', 'none', '--verify', input.checks.join(',')])) as Review, 30),
     }),
-  ] as unknown as ServerDefinition['tools'],
+  ],
 });
 
 export default server;
