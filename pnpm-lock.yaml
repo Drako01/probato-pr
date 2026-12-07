@@ -174,8 +174,8 @@ importers:
         specifier: 1.8.0
         version: 1.8.0(zod@4.6.7)
       '@armotusitio/mcp-kit':
-        specifier: 0.1.1
-        version: 0.1.1(supports-color@8.1.1)(zod@4.6.7)
+        specifier: ^0.2.0
+        version: 0.2.0(supports-color@8.1.1)(zod@4.6.7)
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -243,9 +243,9 @@ packages:
       zod:
         optional: true
 
-  '@armotusitio/mcp-kit@0.1.1':
-    resolution: {integrity: sha512-4rp5TQxjuUHnX5yrM9WVy/8c0VDL69/CbIW1QlYJgYXXRgA0chri7oroxJ3MOhMwX1s3rQQeG1zdCyHZUMsWAg==}
-    engines: {node: '>=20'}
+  '@armotusitio/mcp-kit@0.2.0':
+    resolution: {integrity: sha512-GX3m94RTJnWoAxEfvU+36hVCo1WDWO8G7dUUUVwitkDQ+W/sUhPcAc7QbD6GVoOMNvtT0w584tjJ4cCCeG2FGg==}
+    engines: {node: '>=20.3.0'}
     hasBin: true
 
   '@azure/abort-controller@2.2.0':
@@ -2576,7 +2576,7 @@ snapshots:
     optionalDependencies:
       zod: 4.6.7
 
-  '@armotusitio/mcp-kit@0.1.1(supports-color@8.1.1)(zod@4.6.7)':
+  '@armotusitio/mcp-kit@0.2.0(supports-color@8.1.1)(zod@4.6.7)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(supports-color@8.1.1)(zod@4.6.7)
       ajv: 8.20.0

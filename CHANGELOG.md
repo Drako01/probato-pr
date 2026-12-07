@@ -4,6 +4,20 @@ All notable changes to Probato PR are documented here. The project follows [Sema
 
 ## [Unreleased]
 
+## [1.2.1] — 2026-12-07
+
+### Fixed
+
+- MCP clients that check structured output (Claude Code, Copilot and any client built on the MCP SDK) now receive the error code when a review cannot run. For example, `EXT_PROBATO_REVIEW_FAILED: --scope branch requires --base REF.` Before, they got a protocol error and no code from `probato_review_changes` or `probato_verify_changes`.
+
+### Security
+
+- The MCP server is built with `@armotusitio/mcp-kit` 0.2.0. What it sends to an AI agent changes as follows:
+  - credentials are redacted by property name too, and more credential formats are covered;
+  - paths of the user's home folder no longer reach the model;
+  - unexpected failures are logged locally without reaching the model;
+  - input size and concurrent calls are limited.
+
 ## [1.2.0] — 2026-12-06
 
 ### Added
